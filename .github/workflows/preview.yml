@@ -112,3 +112,5 @@ jobs:
 # Verified V1.2.1 preview release: 112e08372e70956bc01aa462ddeddd15d1cdd735; browser QA 14/14, regression passed.
 
 # V1.3 verified preview release: 61543661dc875a066f31213a4eacba369fffcd19; browser QA 16/16 and regression passed.
+
+# V1.3 tabbed profile: b8236ef8b8b289efab6d190925f2a190f88ca6b9; 18/18 browser tests and regression passed.
