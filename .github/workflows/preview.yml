@@ -39,6 +39,7 @@ jobs:
       - run: node --check docs/app.js && node --check docs/profiles.js && if [ -f docs/roll.js ]; then node --check docs/roll.js; fi
       - run: if [ -f test_roll_view.js ]; then node --check docs/roll-view.js && node test_roll_view.js; fi
       - run: node --check docs/roll-config.js && node test_roll_config.js
+      - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
       - name: Restore development roll snapshots
         uses: actions/cache/restore@v4
         with:
@@ -104,3 +105,5 @@ jobs:
 # Preview release: first-roll concurrency and isolated auth smoke test 5afd0a5
 
 # Production release cleanup: omit temporary production authentication test from preview.
+
+# Preview release: V1.2.1 quest log and score breakdown cd5d24f
