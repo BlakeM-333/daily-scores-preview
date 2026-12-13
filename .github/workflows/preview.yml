@@ -25,6 +25,17 @@ jobs:
           repository: BlakeM-333/daily-scores
           ref: preview
           persist-credentials: false
+      - name: Check out isolated smoke test assets
+        uses: actions/checkout@v4
+        with:
+          repository: BlakeM-333/daily-scores-preview
+          ref: main
+          path: smoke-source
+          persist-credentials: false
+      - name: Install smoke test assets
+        run: |
+          cp smoke-source/smoke/auth-smoke.html smoke-source/smoke/auth-smoke.js docs/
+          node --check docs/auth-smoke.js
       - name: Read current production score snapshot
         run: |
           git fetch --depth=1 https://github.com/BlakeM-333/daily-scores.git refs/heads/main
@@ -38,6 +49,7 @@ jobs:
       - run: python -m unittest discover -v
       - run: node --check docs/app.js && node --check docs/profiles.js && if [ -f docs/roll.js ]; then node --check docs/roll.js; fi
       - run: if [ -f test_roll_view.js ]; then node --check docs/roll-view.js && node test_roll_view.js; fi
+      - run: node --check docs/roll-config.js && node test_roll_config.js
       - name: Restore development roll snapshots
         uses: actions/cache/restore@v4
         with:
@@ -99,3 +111,5 @@ jobs:
 # Preview release: explicit missing roll indicator da36b12
 
 # Preview release: reliability testing c514e85
+
+# Preview release: first-roll concurrency and isolated auth smoke test 5afd0a5
