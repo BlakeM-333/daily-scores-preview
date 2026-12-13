@@ -25,17 +25,6 @@ jobs:
           repository: BlakeM-333/daily-scores
           ref: preview
           persist-credentials: false
-      - name: Check out isolated smoke test assets
-        uses: actions/checkout@v4
-        with:
-          repository: BlakeM-333/daily-scores-preview
-          ref: main
-          path: smoke-source
-          persist-credentials: false
-      - name: Install smoke test assets
-        run: |
-          cp smoke-source/smoke/auth-smoke.html smoke-source/smoke/auth-smoke.js docs/
-          node --check docs/auth-smoke.js
       - name: Read current production score snapshot
         run: |
           git fetch --depth=1 https://github.com/BlakeM-333/daily-scores.git refs/heads/main
@@ -113,3 +102,5 @@ jobs:
 # Preview release: reliability testing c514e85
 
 # Preview release: first-roll concurrency and isolated auth smoke test 5afd0a5
+
+# Production release cleanup: omit temporary production authentication test from preview.
