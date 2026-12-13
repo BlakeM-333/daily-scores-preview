@@ -41,6 +41,7 @@ jobs:
       - run: node --check docs/roll-config.js && node test_roll_config.js
       - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
       - run: node --check docs/achievements-data.js && node --check docs/achievements.js && node test_achievements.js
+      - run: node --check docs/world-data.js && node --check docs/world.js && node test_world.js
       - name: Restore development roll snapshots
         uses: actions/cache/restore@v4
         with:
@@ -114,3 +115,5 @@ jobs:
 # V1.3 verified preview release: 61543661dc875a066f31213a4eacba369fffcd19; browser QA 16/16 and regression passed.
 
 # V1.3 tabbed profile: b8236ef8b8b289efab6d190925f2a190f88ca6b9; 18/18 browser tests and regression passed.
+
+# V1.4 Living World verified preview: c1679a63bcbeead133d5d374ee3695f236fc4907; 22/22 browser QA and regression passed.
