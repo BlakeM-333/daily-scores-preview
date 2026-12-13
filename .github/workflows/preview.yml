@@ -71,3 +71,5 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Preview release: animated Daily Roll 76aba48
+
+# Preview release: compact adventurer toolbar 1abf109
