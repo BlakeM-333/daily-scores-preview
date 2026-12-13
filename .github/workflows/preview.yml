@@ -42,6 +42,9 @@ jobs:
       - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
       - run: node --check docs/achievements-data.js && node --check docs/achievements.js && node test_achievements.js
       - run: node --check docs/world-data.js && node --check docs/world.js && node test_world.js
+      - name: Verify approved Living World artwork
+        working-directory: docs/assets/environment/living-world
+        run: sha256sum --check SHA256SUMS
       - name: Restore development roll snapshots
         uses: actions/cache/restore@v4
         with:
@@ -117,3 +120,5 @@ jobs:
 # V1.3 tabbed profile: b8236ef8b8b289efab6d190925f2a190f88ca6b9; 18/18 browser tests and regression passed.
 
 # V1.4 Living World verified preview: c1679a63bcbeead133d5d374ee3695f236fc4907; 22/22 browser QA and regression passed.
+
+# Enhanced V1.4 verified preview: 651cd74b2694abef1cfaa211dc4417ccd3bd5270; 10/10 artwork checksums, 24/24 browser QA and regression passed.
