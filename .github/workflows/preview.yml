@@ -40,6 +40,7 @@ jobs:
       - run: if [ -f test_roll_view.js ]; then node --check docs/roll-view.js && node test_roll_view.js; fi
       - run: node --check docs/roll-config.js && node test_roll_config.js
       - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
+      - run: node --check docs/achievements-data.js && node --check docs/achievements.js && node test_achievements.js
       - name: Restore development roll snapshots
         uses: actions/cache/restore@v4
         with:
@@ -109,3 +110,5 @@ jobs:
 # Preview release: V1.2.1 quest log and score breakdown cd5d24f
 
 # Verified V1.2.1 preview release: 112e08372e70956bc01aa462ddeddd15d1cdd735; browser QA 14/14, regression passed.
+
+# V1.3 verified preview release: 61543661dc875a066f31213a4eacba369fffcd19; browser QA 16/16 and regression passed.
