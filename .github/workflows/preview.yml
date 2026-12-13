@@ -37,6 +37,7 @@ jobs:
       - run: python test_parsers.py
       - run: python -m unittest discover -v
       - run: node --check docs/app.js && node --check docs/profiles.js && if [ -f docs/roll.js ]; then node --check docs/roll.js; fi
+      - run: if [ -f test_roll_view.js ]; then node --check docs/roll-view.js && node test_roll_view.js; fi
       - run: python preview_profiles.py
         env:
           PREVIEW_ROLL_LAUNCH: '2026-12-12'
@@ -80,3 +81,5 @@ jobs:
 # Preview release: game-first arena layout 4c922fe
 
 # Preview release: official tiebreaker integration c1e93b8
+
+# Preview release: live roll indicators 66abdc0
