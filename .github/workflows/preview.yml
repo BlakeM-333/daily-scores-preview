@@ -38,10 +38,22 @@ jobs:
       - run: python -m unittest discover -v
       - run: node --check docs/app.js && node --check docs/profiles.js && if [ -f docs/roll.js ]; then node --check docs/roll.js; fi
       - run: if [ -f test_roll_view.js ]; then node --check docs/roll-view.js && node test_roll_view.js; fi
+      - name: Restore development roll snapshots
+        uses: actions/cache/restore@v4
+        with:
+          path: .preview-cache/rolls.json
+          key: dev-roll-snapshots-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dev-roll-snapshots-
       - run: python preview_profiles.py
         env:
+          PREVIEW_ROLL_CACHE: .preview-cache/rolls.json
           PREVIEW_ROLL_LAUNCH: '2026-12-12'
           PREVIEW_ROLL_KEY: sb_publishable_ErY0t_SJ46mB_593Y01HCA_I0s927DU
+      - name: Save development roll snapshots
+        uses: actions/cache/save@v4
+        with:
+          path: .preview-cache/rolls.json
+          key: dev-roll-snapshots-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Mark site as preview and prevent indexing
         run: |
           python - <<'PY'
@@ -85,3 +97,5 @@ jobs:
 # Preview release: live roll indicators 66abdc0
 
 # Preview release: explicit missing roll indicator da36b12
+
+# Preview release: reliability testing c514e85
