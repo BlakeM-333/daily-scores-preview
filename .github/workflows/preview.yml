@@ -52,6 +52,7 @@ jobs:
           python -m pip install playwright
           python -m playwright install chromium --only-shell
           python qa/taunt_preview.py
+          python qa/wardrobe.py
       - name: Restore development roll snapshots
         uses: actions/cache/restore@v4
         with:
@@ -153,3 +154,5 @@ jobs:
 # Champion taunts menu 7098f8e3158a0ef366bcd9e13e40593ca7a60a1a
 
 # Taunt awards 64a3625963e0941b9f1e42c1d28202623ecd73c4
+
+# Equipment studio 352b9e3b535f749822547b2f1e52c54e6a267ebe
