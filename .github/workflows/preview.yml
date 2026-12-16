@@ -40,7 +40,7 @@ jobs:
       - run: if [ -f test_roll_view.js ]; then node --check docs/roll-view.js && node test_roll_view.js; fi
       - run: node --check docs/roll-config.js && node test_roll_config.js
       - run: node --check docs/quest-data.js && node --check docs/quest.js && node test_quest.js
-      - run: node --check docs/achievements-data.js && node --check docs/achievements.js && node test_achievements.js
+      - run: node --check docs/achievements-data.js && node --check docs/achievements.js && node test_achievements.js && node test_taunt_awards.js
       - run: node --check docs/world-data.js && node --check docs/world.js && node test_world.js
       - name: Verify approved Living World artwork
         working-directory: docs/assets/environment/living-world
@@ -151,3 +151,5 @@ jobs:
 # Champion taunts menu 58e171b8e1d9301fa01154246b5df44717d4c758
 
 # Champion taunts menu 7098f8e3158a0ef366bcd9e13e40593ca7a60a1a
+
+# Taunt awards 64a3625963e0941b9f1e42c1d28202623ecd73c4
